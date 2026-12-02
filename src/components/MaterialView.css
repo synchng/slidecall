@@ -1,0 +1,46 @@
+/* Figma 「자료 생성 ② 결과」 차트(362×204 기준)를 cqw 비율로 */
+.mv { position: relative; aspect-ratio: 16 / 9; width: 100%; overflow: hidden; container-type: inline-size; background: #fff; color: #111514; font-family: var(--font); }
+.mv.chart { padding: 3.7cqw 4.3cqw; display: flex; flex-direction: column; }
+.mv .band { position: absolute; left: 4.3cqw; top: 2.2cqw; width: 15.8cqw; height: 1.4cqw; border-radius: 1cqw; background: var(--green); }
+.mv.chart.themed .t { margin-top: 2.4cqw; }
+.mv.chart .t { font-size: 4cqw; font-weight: 700; }
+.mv.chart .cap { font-size: 2.8cqw; color: var(--sec); margin-top: .8cqw; }
+.mv.chart .rows { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 7cqw; }
+.mv.chart .r { display: grid; grid-template-columns: 24cqw 1fr; align-items: center; position: relative; }
+.mv.chart .l { font-size: 3.4cqw; font-weight: 500; color: var(--sec); }
+.mv.chart .track { display: flex; align-items: center; gap: 2.3cqw; height: 8.6cqw; }
+.mv.chart .track i { display: block; height: 100%; width: calc(var(--w) * .72); min-width: 1.5cqw; border-radius: 1.7cqw; background: #bfe9cf; }
+.mv.chart .track i.key { background: var(--lime); }
+.mv.chart:not(.themed) .track i { background: #c7ccd1; } .mv.chart:not(.themed) .track i.key { background: #3a3a3c; }
+.mv.chart .v { font-size: 3.7cqw; white-space: nowrap; }
+.mv.chart .src { font-size: 3.1cqw; color: var(--sec); }
+.mv.chart.big .t { font-size: 3.4cqw; } .mv.chart.big .v { font-size: 7.5cqw; } .mv.chart.big .rows { gap: 5cqw; }
+/* 영상 재생: 막대가 차례로 자라고 숫자가 떠오름 */
+.mv.chart.play .track i { animation: grow 1.2s var(--spring) both; animation-delay: var(--d); }
+.mv.chart.play .v { animation: rise .6s var(--spring) both; animation-delay: calc(var(--d) + .7s); }
+.mv.chart.play .t { animation: rise .6s var(--spring) both .2s; }
+@keyframes grow { from { width: 0; } }
+
+/* 이미지 · 장면 그림 */
+.mv.scene { background: #eef6f1; display: flex; align-items: center; gap: 5cqw; padding: 0 6cqw; }
+.mv.scene .orb { flex: none; width: 30cqw; height: 30cqw; border-radius: 50%; background: #bfe9cf; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.mv.scene .orb b { font-size: 12cqw; line-height: 1; } .mv.scene .orb span { font-size: 3.4cqw; color: var(--deep); margin-top: 1cqw; }
+.mv.scene .card { flex: 1; background: #fff; border-radius: 4cqw; padding: 5cqw; display: flex; flex-direction: column; gap: 2cqw; }
+.mv.scene .card b { font-size: 4.4cqw; } .mv.scene .card span { font-size: 3.2cqw; color: var(--sec); }
+.mv.scene .card i { display: block; width: 50%; height: 2.6cqw; border-radius: 2cqw; background: #dde3e0; }
+.mv.scene:not(.themed) { background: #f2f2f2; } .mv.scene:not(.themed) .orb { background: #dbdbdb; }
+
+/* 짧은 영상 */
+.mv.video { background: #1c1c1e; cursor: pointer; }
+.mv.video .play { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); color: #fff; font-size: 14cqw; }
+.mv.video .bar, .mv.video .prog { position: absolute; left: 6cqw; right: 6cqw; bottom: 7cqw; height: 1.8cqw; background: #3a3a3c; }
+.mv.video .prog { background: var(--lime); transform-origin: left; animation: prog 6s linear both; z-index: 2; }
+@keyframes prog { from { transform: scaleX(0); } }
+.mv.video .time { position: absolute; right: 4cqw; top: 3cqw; color: #fff; font-size: 6.5cqw; z-index: 3; }
+.mv.video .stage { position: absolute; inset: 0; }
+.mv.video .stage .mv { position: absolute; inset: 0; }
+
+/* 근거 카드 */
+.mv.ev { padding: 8cqw 6cqw; display: flex; flex-direction: column; justify-content: center; gap: 3cqw; }
+.mv.ev .kind { font-size: 3.4cqw; font-weight: 700; color: var(--green); }
+.mv.ev p { margin: 0; font-size: 5.6cqw; line-height: 1.4; color: var(--sec); word-break: keep-all; } .mv.ev p b { color: #000; }

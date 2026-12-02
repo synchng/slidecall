@@ -1,0 +1,169 @@
+/* /remote — Figma 「폰 화면」 프레임(390px 기준)을 따름 */
+.remote { min-height: 100dvh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; position: relative;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.remote .screen { flex: 1; min-height: 0; display: flex; position: relative; z-index: 1; }
+.remote.no-vt .screen { animation: fade .3s ease; } /* View Transitions가 없는 브라우저는 0.3초 페이드만 */
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+/* 멈췄을 때의 연두 전체 화면. 발표 중 화면의 연두 카드와 같은 이름이라 카드가 화면 가득 늘어나며 바뀜 */
+.lime-sheet { position: fixed; inset: 0; background: var(--lime); z-index: 0; }
+
+/* ---------- 화면 사이를 잇는 요소 이름 ---------- */
+.vt-card, .lime-sheet { view-transition-name: card; }
+.vt-sentence { view-transition-name: sentence; }
+.island { view-transition-name: island; }
+/* 안으로 들어가고 돌아올 때(push/pop)는 화면 전체가 밀리므로 카드는 따로 움직이지 않게 */
+html[data-vt=push] .vt-card, html[data-vt=pop] .vt-card, html[data-vt=push] .vt-sentence, html[data-vt=pop] .vt-sentence,
+html[data-vt=fade] .vt-card, html[data-vt=fade] .vt-sentence { view-transition-name: none; }
+.remote .body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px; padding: 4px 20px 12px; overflow-y: auto; }
+.remote.m-talking .body, .remote.m-paused .body { padding-top: 50px; } /* 상단 알림 자리 */
+.remote .grow { flex: 1 0 0; min-height: 0; }
+.remote hr { border: 0; height: 1px; background: var(--line); margin: 0; }
+.remote .dot { display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 50%; }
+.dot.green { background: #22c55e; } .dot.lime { background: var(--lime); } .dot.grey { background: #c7c7cc; } .dot.orange { background: var(--orange); }
+.dot.small { width: 5px; height: 5px; }
+.remote .bars { display: inline-flex; gap: 2px; align-items: center; }
+.remote .bars i { display: block; width: 3px; border-radius: 1.5px; background: var(--lime); }
+.remote .caption { margin: 0; text-align: center; font-size: 12px; color: var(--sec); }
+.remote .help { margin: 0; font-size: 13px; color: var(--sec); }
+.remote .btn { flex: none; height: 50px; width: 100%; border-radius: 10px; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.remote .btn.lime { background: var(--lime); color: #000; }
+.remote .btn.chip2 { background: var(--chip); color: var(--text); height: 46px; }
+.remote .btn:disabled { opacity: .4; }
+.remote .offline { position: fixed; top: calc(env(safe-area-inset-top) + 48px); left: 50%; transform: translateX(-50%); z-index: 30; background: #fff3e0; color: #8a4b00; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+.remote .lag { position: fixed; right: 6px; bottom: calc(env(safe-area-inset-bottom) + 2px); font-size: 10px; color: #b0b0b0; pointer-events: none; }
+.remote .toast { position: fixed; left: 16px; right: 16px; bottom: calc(env(safe-area-inset-bottom) + 24px); background: #111514; color: #fff; padding: 14px 16px; border-radius: 14px; font-size: 14px; z-index: 40; }
+
+/* ---------- 상단 알림 ---------- */
+/* 하나의 알약이 크기·모서리·위치를 스프링으로 바꾸고(살짝 넘쳤다 돌아옴), 내용은 흐릿하게 떠오름 */
+.island { position: fixed; z-index: 20; top: calc(env(safe-area-inset-top) + 8px); left: 50%; transform: translateX(-50%);
+  width: 206px; height: 34px; border-radius: 17px; background: var(--island); color: #fff;
+  display: flex; padding: 0 14px 0 12px; overflow: hidden; box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  transition: width var(--spring-dur) var(--spring), height var(--spring-dur) var(--spring), border-radius var(--spring-dur) var(--spring),
+    top var(--spring-dur) var(--spring), padding var(--spring-dur) var(--spring), box-shadow .4s ease; }
+.island .ic { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; animation: iin .45s var(--spring) .06s both; }
+@keyframes iin { from { opacity: 0; filter: blur(6px); transform: scale(.88); } }
+.island .ileft, .island .iright { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.island .iright { gap: 5px; } .island .isec { color: var(--island-sec); font-size: 11px; font-weight: 500; }
+.island .iright b { animation: rise .4s var(--spring) both; } /* 다음 핵심어가 바뀔 때 */
+.island b { font-size: 13px; } .island .ileft b { font-size: 12px; } .island b.lime { color: var(--lime); } .island b.orange { color: var(--orange); font-size: 12px; }
+.island .ileft .dot.lime { animation: breathe 1.6s ease-in-out infinite; }
+@keyframes breathe { 50% { transform: scale(.7); opacity: .6; } }
+.island .bars i { animation: eq 0.9s ease-in-out infinite; transform-origin: center; }
+.island .bars i:nth-child(2) { animation-delay: -.3s; } .island .bars i:nth-child(3) { animation-delay: -.6s; } .island .bars i:nth-child(4) { animation-delay: -.15s; }
+@keyframes eq { 50% { transform: scaleY(.45); } }
+.island.k-moving { width: 150px; height: 42px; border-radius: 21px; padding: 0 30px; top: calc(env(safe-area-inset-top) + 5px); }
+.island.k-moving b { font-size: 11px; }
+.island.k-moving .dot { animation: breathe .8s ease-in-out infinite; }
+.island.k-open { width: min(372px, calc(100vw - 18px)); height: 170px; /* max-width는 스프링이 넘치는 걸 잘라서 쓰지 않음 */ border-radius: 40px; padding: 26px 25px 25px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .25); top: calc(env(safe-area-inset-top) + 9px); }
+.island.k-open .ic { flex-direction: column; align-items: stretch; justify-content: space-between; animation-delay: .12s; }
+.island .ihead { display: flex; gap: 14px; align-items: center; }
+.island .ring .arc { animation-name: drain; animation-timing-function: linear; animation-fill-mode: both; }
+@keyframes drain { from { stroke-dashoffset: 0; } to { stroke-dashoffset: var(--c); } }
+.island .ring .num { animation: pop .45s var(--spring) both; transform-box: fill-box; transform-origin: center; }
+.island .itext { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.island .ilabel { display: flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 500; color: var(--island-sec); }
+.island .ilabel .dot { width: 7px; height: 7px; }
+.island .itext b { font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.island .itext span { font-size: 13px; color: #c7c7cc; }
+.island .ring { flex: none; } .island .ring text { fill: #fff; font: 700 18px var(--font); }
+.island .ibtns { display: flex; gap: 8px; }
+.island .ibtns button { flex: 1; height: 40px; border-radius: 20px; font-size: 14px; font-weight: 700; }
+.island .stay { background: var(--island-btn); color: #fff; } .island .go { background: var(--lime); color: #000; }
+
+/* ---------- 1 홈 ---------- */
+.home { gap: 20px !important; }
+.home .head { display: flex; flex-direction: column; gap: 3px; padding-top: 4px; }
+.home .head b { font-size: 15px; } .home .head span { font-size: 13px; color: var(--sec); }
+.home .rows { display: flex; flex-direction: column; gap: 4px; }
+.home .row { display: flex; align-items: center; gap: 8px; padding: 11px 0; font-size: 15px; color: var(--text); }
+.home .row b { color: #000; }
+.home .caption { font-size: 13px; margin-top: -10px; }
+.pace { display: flex; flex-direction: column; gap: 8px; padding-bottom: 8px; }
+.pace .row { padding-bottom: 2px; }
+.pace-demo { display: flex; }
+.pace-demo .pill { display: inline-flex; align-items: center; gap: 8px; background: #000; color: #fff; border-radius: 999px; padding: 6px 14px 6px 7px; font-size: 13px; }
+.pace-demo .arc { animation: drain linear infinite; }
+.pace-desc { margin: 0; font-size: 13px; line-height: 1.5; color: var(--sec); word-break: keep-all; } .pace-desc b { color: #000; }
+
+/* ---------- 발표 중 ---------- */
+.progress { display: flex; gap: 3px; } .progress i { flex: 1; height: 3px; border-radius: 2px; background: var(--line); transition: background-color .4s ease, transform var(--spring-dur) var(--spring); }
+.progress i.done { background: #000; } .progress i.cur { background: var(--lime); transform: scaleY(1.6); }
+/* 바뀌는 내용이 흐릿하게 떠오름 */
+.next-card .sent, .audience .thumb, .audience b, .kw, .qa .core, .qa .cand, .recover .core, .recover .saidchips span, .home .rows { animation: rise .5s var(--spring) both; }
+.kw .check { font-style: normal; display: inline-block; animation: pop .4s var(--spring) both; }
+.qa .cand { animation-delay: calc(var(--i, 0) * 50ms); }
+.talk .top { display: flex; align-items: center; justify-content: space-between; }
+.talk .chips { display: flex; gap: 6px; }
+.talk .chip { display: inline-flex; align-items: center; gap: 6px; background: var(--chip); border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 700; color: var(--text); }
+.talk .chip .dot { width: 7px; height: 7px; }
+.talk .chip.ghost { background: transparent; border: 1px solid var(--line); color: var(--sec); }
+.timer { display: flex; gap: 4px; align-items: baseline; } .timer b { font-size: 15px; } .timer span { font-size: 13px; color: var(--sec); }
+.next-card { background: var(--lime); border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 6px; }
+.next-card .lbl { font-size: 14px; font-weight: 700; color: var(--deep); }
+.next-card .sent { margin: 0; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: -0.02em; word-break: keep-all; }
+.next-card .then { display: flex; gap: 6px; font-size: 13px; color: var(--deep); } .next-card .then span { font-weight: 500; }
+.kws { display: flex; gap: 6px; flex-wrap: wrap; margin-top: -4px; }
+.kw { font-size: 13px; padding: 5px 10px; border-radius: 8px; background: var(--chip); color: var(--sec); }
+.kw { transition: background-color .35s ease, color .35s ease; }
+.kw.now { background: #000; color: #fff; font-weight: 700; } .kw.said { color: #b0b0b0; text-decoration: line-through; }
+.audience { background: #fafafa; border-radius: 12px; padding: 10px; display: flex; gap: 12px; align-items: center; }
+.audience .thumb { width: 80px; flex: none; }
+.audience div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.audience span { font-size: 11px; color: var(--sec); } .audience b { font-size: 14px; color: var(--text); }
+.controls { display: flex; gap: 12px; align-items: center; }
+.controls .round { width: 56px; height: 56px; flex: none; border-radius: 28px; background: var(--chip); font-size: 24px; font-weight: 500; }
+.controls .cut { flex: 1; height: 56px; border-radius: 28px; background: #000; color: var(--lime); font-size: 17px; font-weight: 700; }
+
+/* ---------- 멈췄을 때 ---------- */
+.paused { align-items: center; padding-top: 90px !important; }
+.paused .pill { background: rgba(0, 0, 0, .08); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 700; color: var(--deep); }
+.paused .big { margin: 0; text-align: center; font-size: clamp(36px, 11.5vw, 44px); line-height: 1.36; font-weight: 300; word-break: keep-all; letter-spacing: -0.02em; }
+.paused .big b { font-weight: 700; } .paused .big .lt { font-weight: 300; }
+.paused .said { margin: 0; font-size: 14px; font-weight: 500; color: var(--deep); }
+.paused .sub { margin: 0; font-size: 12px; color: var(--deep); }
+
+/* ---------- 끊김 복구 · 질의응답 공통 ---------- */
+.nav { flex: none; height: 44px; display: grid; grid-template-columns: 70px 1fr 70px; align-items: center; }
+.nav b { text-align: center; font-size: 17px; }
+.nav .x { font-size: 26px; line-height: 1; text-align: left; height: 44px; }
+.nav .ago { text-align: right; font-size: 13px; color: var(--sec); } .nav .clock { text-align: right; font-size: 15px; }
+.core { background: var(--lime); padding: 2px; border-radius: 16px; }
+.core > div { background: #fff; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.core span { font-size: 13px; font-weight: 700; color: var(--green); }
+.core b { font-size: 19px; line-height: 26px; }
+.core em { font-style: normal; font-size: 12px; color: var(--sec); }
+
+.recover h1 { margin: 0; font-size: 26px; }
+.recover .last { display: flex; flex-direction: column; gap: 4px; }
+.recover .last span { font-size: 13px; font-weight: 500; color: var(--sec); }
+.recover .last p { margin: 0; background: var(--chip); border-radius: 18px; padding: 12px 16px; font-size: 15px; line-height: 22px; color: var(--text); }
+.road { display: flex; flex-direction: column; }
+.step { display: flex; gap: 14px; }
+.step .rail { width: 20px; flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 5px; }
+.step .line { flex: 1; width: 1.5px; background: var(--line); }
+.sd { display: block; border-radius: 50%; flex: none; }
+.sd.past { width: 10px; height: 10px; background: var(--line); }
+.sd.now { width: 14px; height: 14px; background: #000; }
+.sd.next { width: 12px; height: 12px; border: 1.5px solid #000; background: #fff; }
+.step .sbody { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; padding-bottom: 16px; }
+.step .past { font-size: 15px; color: var(--sec); white-space: pre; }
+.step .nowt { font-size: 17px; white-space: pre; } .step .nextt { font-size: 15px; white-space: pre; }
+.step .nsub { font-size: 13px; color: var(--sec); }
+.saidchips { display: flex; gap: 6px; flex-wrap: wrap; }
+.saidchips span { background: #000; color: #fff; border-radius: 8px; padding: 7px 12px; font-size: 13px; font-weight: 700; }
+
+.qa .core b { font-size: 15px; white-space: pre; }
+.qa .ask { display: flex; gap: 8px; align-items: flex-end; }
+.qa .avatar { width: 29px; height: 29px; border-radius: 50%; background: var(--chip); flex: none; }
+.qa .ask > div { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.qa .who { display: flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 500; color: var(--sec); }
+.qa .who .bars i { width: 3px; }
+.qa .ask p { margin: 0; background: var(--chip); border-radius: 18px; padding: 12px 16px; font-size: 15px; line-height: 22px; color: var(--text); }
+.qa .ask p.wait { color: var(--sec); }
+.qa .h { font-size: 15px; }
+.qa .lbl { font-size: 12px; color: var(--sec); }
+.qa .none { margin: 0; font-size: 14px; color: var(--sec); }
+.qa .cand { width: 100%; display: flex; gap: 12px; align-items: center; padding: 6px 14px; text-align: left; }
+.qa .cand .thumb { width: 96px; flex: none; }
+.qa .ct { display: flex; flex-direction: column; gap: 3px; } .qa .ct b { font-size: 15px; white-space: pre; } .qa .ct em { font-style: normal; font-size: 12px; color: var(--sec); }

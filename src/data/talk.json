@@ -1,0 +1,62 @@
+{
+  "title": "멀티모달 기말 발표",
+  "minutes": 10,
+  "slides": [
+    { "no": 1, "title": "표지", "image": "slides/01.png",
+      "sentences": [
+        { "text": "안녕하세요, 발표 보조 서비스 하이큐를 소개할게요", "keyword": "하이큐", "similar": ["하이 큐", "high cue", "발표 보조"] }
+      ] },
+    { "no": 2, "title": "문제 배경", "image": "slides/02.png",
+      "sentences": [
+        { "text": "대학생 대부분이 과제 발표를 해요", "keyword": "과제 발표", "similar": ["발표 과제", "조별 발표", "대학생"] },
+        { "text": "긴장하면 준비한 말이 머릿속에서 사라져요", "keyword": "긴장", "similar": ["떨리", "머릿속", "하얘"] }
+      ] },
+    { "no": 3, "title": "문제 정의", "image": "slides/03.png",
+      "sentences": [
+        { "text": "발표가 끊기는 순간은 크게 3가지예요", "keyword": "끊김 3가지", "similar": ["세 가지", "3가지", "끊기는 순간"] },
+        { "text": "대본을 보고 돌아오면 위치를 잃어요", "keyword": "대본 위치", "similar": ["대본을 보", "위치를 잃", "위치를 못"] },
+        { "text": "자료 탐색 중에는 청중과 소통이 끊겨요", "keyword": "자료 탐색", "similar": ["자료를 찾", "찾는 동안", "탐색"] }
+      ] },
+    { "no": 4, "title": "해결 방향", "image": "slides/04.png",
+      "sentences": [
+        { "text": "멈췄을 때만 다음 문장을 크게 보여줘요", "keyword": "다음 문장", "similar": ["멈췄을 때", "크게 보여"] },
+        { "text": "평소에는 화면이 조용히 따라가기만 해요", "keyword": "조용히", "similar": ["따라가", "평소에는"] }
+      ] },
+    { "no": 5, "title": "설문 결과", "image": "slides/05.png",
+      "sentences": [
+        { "text": "설문 응답자의 72%가 발표 중 내용을 잊은 적이 있어요", "keyword": "72%", "similar": ["칠십이", "72퍼센트", "설문 응답"] },
+        { "text": "가장 큰 원인은 긴장과 대본 의존이었어요", "keyword": "대본 의존", "similar": ["원인", "대본에 의존"] }
+      ] },
+    { "no": 6, "title": "인터뷰 대상", "image": "slides/06.png",
+      "sentences": [
+        { "text": "발표 경험이 많은 대학생 다섯 명을 인터뷰했어요", "keyword": "다섯 명", "similar": ["5명", "인터뷰했"] }
+      ] },
+    { "no": 7, "title": "인터뷰 질문지", "image": "slides/07.png",
+      "sentences": [
+        { "text": "언제 말이 막히는지와 그때 무엇을 보는지 물었어요", "keyword": "말이 막히", "similar": ["막히는지", "무엇을 보"] }
+      ] },
+    { "no": 8, "title": "인터뷰 결과 요약", "image": "slides/08.png",
+      "sentences": [
+        { "text": "참가자 A는 대본 위치를 못 찾아 줄바꿈을 늘렸어요", "keyword": "줄바꿈", "similar": ["참가자 A", "줄 바꿈"] },
+        { "text": "그래프를 보면 막히는 시간이 평균 4초였어요", "keyword": "그래프", "similar": ["평균 4초", "4초", "막히는 시간"] }
+      ] },
+    { "no": 9, "title": "핵심 기능", "image": "slides/09.png",
+      "sentences": [
+        { "text": "노트북이 목소리를 듣고 아이폰이 다음 말을 보여줘요", "keyword": "목소리", "similar": ["노트북이 듣", "다음 말"] },
+        { "text": "핵심어를 다 말하면 다음 슬라이드로 넘어가요", "keyword": "핵심어", "similar": ["다 말하면", "넘어가"] }
+      ] },
+    { "no": 10, "title": "사용 흐름", "image": "slides/10.png",
+      "sentences": [
+        { "text": "QR 없이 같은 주소를 열면 바로 연결돼요", "keyword": "같은 주소", "similar": ["주소를 열", "바로 연결"] },
+        { "text": "끊겼을 때는 버튼 하나로 이어갈 문장을 찾아요", "keyword": "버튼 하나", "similar": ["끊겼을 때", "이어갈 문장"] }
+      ] },
+    { "no": 11, "title": "기대 효과", "image": "slides/11.png",
+      "sentences": [
+        { "text": "대본을 덜 보고 청중을 더 볼 수 있어요", "keyword": "청중", "similar": ["덜 보고", "더 볼"] }
+      ] },
+    { "no": 12, "title": "마무리", "image": "slides/12.png",
+      "sentences": [
+        { "text": "질문이 있으면 편하게 말씀해 주세요", "keyword": "질문", "similar": ["말씀해", "궁금"] }
+      ] }
+  ]
+}

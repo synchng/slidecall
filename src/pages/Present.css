@@ -1,0 +1,13 @@
+/* 청중 화면: 검은 배경에 16:9 슬라이드를 가득 */
+.present { position: fixed; inset: 0; background: #000; display: grid; place-items: center; overflow: hidden; }
+.present .stage { width: min(100vw, calc(100vh * 16 / 9)); }
+.present .status { position: fixed; right: 16px; bottom: 16px; background: rgba(20, 21, 20, 0.86); color: #fff; border-radius: 16px; padding: 12px 14px; font-size: 13px; display: grid; gap: 6px; min-width: 240px; backdrop-filter: blur(8px); }
+.present .status .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.present .status .sec { color: #c7c7cc; } .present .status .small { font-size: 11px; }
+.present .status .dot { width: 8px; height: 8px; border-radius: 50%; background: #8e8e93; }
+.present .status .dot.on { background: var(--lime); }
+.present .status button { background: #3a3a3c; color: #fff; border-radius: 10px; padding: 7px 12px; font-size: 13px; font-weight: 700; }
+.present .status button.lime { background: var(--lime); color: #000; }
+.present .status button:disabled { opacity: 0.4; }
+.present .overlay { animation: rise .5s var(--spring) both; }
+.present .status .tune { gap: 6px; } .present .status .tune button { padding: 2px 10px; font-size: 15px; }
